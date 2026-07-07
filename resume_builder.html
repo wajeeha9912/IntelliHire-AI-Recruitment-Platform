@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block title %}AI Resume Builder Workspace | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h3 class="fw-bold text-dark mb-1">AI Resume Generator Workspace</h3>
+    <p class="text-muted small mb-4">Input data profiles to compile clean structural professional text cards.</p>
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="bg-white p-4 rounded-4 border border-light-subtle shadow-sm">
+                <form method="POST" action="/resume-builder">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Full Professional Name</label>
+                        <input type="text" name="fullname" class="form-control bg-light border-0 shadow-none py-2" required placeholder="Ali Ahmed">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Contact Email</label>
+                        <input type="email" name="email" class="form-control bg-light border-0 shadow-none py-2" required placeholder="ali@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Technical Framework Skills</label>
+                        <input type="text" name="skills" class="form-control bg-light border-0 shadow-none py-2" required placeholder="Python, Flask, JavaScript, SQLite">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Prior Academic/Industry Experience</label>
+                        <textarea name="experience" class="form-control bg-light border-0 shadow-none py-2" rows="3" required placeholder="Describe projects or previous employment..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2 rounded-3 fw-semibold shadow-sm">Compile Asset Card</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="card bg-white border-0 p-4 shadow-sm rounded-4 h-100">
+                <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Live Structural Preview Frame</h5>
+                {% if resume %}
+                    <div class="p-4 bg-light rounded-3 border">
+                        <h4 class="fw-bold text-success mb-1">{{ resume.name }}</h4>
+                        <p class="text-muted small mb-3"><i class="bi bi-envelope me-1"></i>{{ resume.email }}</p>
+                        <h6 class="fw-bold text-dark mt-3">Professional Summary</h6>
+                        <p class="small text-secondary">{{ resume.summary }}</p>
+                        <h6 class="fw-bold text-dark mt-3">Core Expertise Skills</h6>
+                        <p class="small text-secondary">{{ resume.skills }}</p>
+                        <h6 class="fw-bold text-dark mt-3">Work History Block</h6>
+                        <p class="small text-secondary mb-0">{{ resume.exp }}</p>
+                    </div>
+                {% else %}
+                    <div class="text-center my-auto text-muted">
+                        <i class="bi bi-file-earmark-text display-4 mb-2 d-block text-secondary opacity-50"></i>
+                        <p class="small mb-0">Fill out the workspace data parameters on the left pane to initialize live document rendering logs.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

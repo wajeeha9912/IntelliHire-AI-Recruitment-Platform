@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block title %}Identity Verification Check | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border border-light-subtle text-center">
+                <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+                    <i class="bi bi-shield-check fs-2"></i>
+                </div>
+                <h4 class="fw-bold text-dark mb-1">Identity Authentication</h4>
+                <p class="text-muted small mb-4">A temporary security token code has been dispatched to:<br><strong class="text-dark">{{ email }}</strong></p>
+                
+                <form method="POST" action="/verify-otp">
+                    <div class="mb-4">
+                        <input type="text" name="otp" class="form-control bg-light border-0 shadow-none py-3 text-center fw-bold fs-5 tracking-widest rounded-3" required placeholder="000000" maxlength="6" autocomplete="off">
+                        <div class="form-text text-muted small mt-2">Check the blue simulator flash strip above for your test code.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2.5 rounded-3 fw-semibold shadow-sm">Verify Security Code</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

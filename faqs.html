@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+{% block title %}Platform FAQs | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h3 class="fw-bold text-dark mb-1">Frequently Answered Framework Inquiries</h3>
+    <p class="text-muted small mb-4">A systemic index addressing application setup behaviors.</p>
+    <div class="accordion" id="faqAccordion">
+        <div class="accordion-item border rounded-4 overflow-hidden mb-3 shadow-sm bg-white">
+            <h2 class="accordion-header">
+                <button class="accordion-button bg-white text-dark fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    How do I receive my verification code on this test interface?
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-secondary bg-light">
+                    This build runs a safety sandbox framework. The moment you press dispatch, look at the blue notification flash strip appearing directly underneath the top navbar layout frame; your random 6-digit access code appears printed there instantly.
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item border rounded-4 overflow-hidden mb-3 shadow-sm bg-white">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-white text-dark fw-bold shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    Are database accounts persistent right now?
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-secondary bg-light">
+                    Currently, account data profiles reside inside volatile server storage memory. When your code compiler execution reboots, variables cycle clear. This will convert to a persistent SQL database disk architecture in our upcoming update step.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

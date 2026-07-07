@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+{% block title %}Top Employers Directory | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h3 class="fw-bold text-dark mb-1">Corporate Infrastructure Directory</h3>
+            <p class="text-muted small">Verified corporate hiring bodies safely registered inside the centralized SQLite architecture.</p>
+        </div>
+    </div>
+    <div class="row g-3">
+        {% for company in db_companies %}
+        <div class="col-md-6 col-lg-4">
+            <div class="bg-white p-4 rounded-4 border border-light-subtle shadow-sm h-100 d-flex flex-column">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-success-subtle text-success rounded-3 p-2.5 me-3"><i class="bi bi-buildings fs-4"></i></div>
+                    <div>
+                        <h5 class="fw-bold mb-0 text-dark">{{ company.name }}</h5>
+                        <span class="text-muted small">NTN Code Status: {{ company.meta_info }}</span>
+                    </div>
+                </div>
+                <div class="mt-auto bg-light p-2.5 rounded-3">
+                    <span class="small text-secondary"><i class="bi bi-geo-alt me-1"></i>HQs: {{ company.city }}</span>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center py-5 text-muted small">No corporate company handler records submitted yet. Register an account to populate the frame!</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

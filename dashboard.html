@@ -1,0 +1,140 @@
+{% extends 'layout.html' %}
+
+{% block title %}User Dashboard Portfolio | IntelliHire PK{% endblock %}
+
+{% block styles %}
+<style>
+    .profile-box { background: white; border-radius: 16px; border: 1px solid #eef2f5; padding: 24px; }
+    .active-glow { border: 2px solid #198754 !important; box-shadow: 0 4px 16px rgba(25, 135, 84, 0.1) !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-12 col-xl-4">
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-people me-2 text-success"></i>Profile Metrics</h5>
+            <div class="profile-box active-glow mb-3">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center fw-bold me-3" style="width: 54px; height: 54px;">
+                        {{ user_data.name[:2].upper() }}
+                    </div>
+                    <div>
+                        <h6 class="fw-bold text-dark mb-0">{{ user_data.name }} <span class="badge bg-success ms-2" style="font-size: 9px;">Verified</span></h6>
+                        <span class="text-muted d-block small mb-2">{{ user_data.email }}</span>
+                        <div class="d-flex gap-2">
+                            <span class="badge bg-light text-secondary border small px-2 py-0.5">{{ user_data.city }}</span>
+                            <span class="badge bg-success-subtle text-success small px-2 py-0.5 fw-bold">{{ user_data.role.upper() }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-8">
+            {% if session.get('user_type') == 'company' %}
+                <div class="card border-0 shadow-sm p-4 rounded-4 bg-white mb-4">
+                    <h4 class="fw-bold text-dark mb-1"><i class="bi bi-plus-circle-fill text-success me-2"></i>Publish a New Job Opening</h4>
+                    <p class="text-muted small mb-4">Fill out the parameters below to broadcast this role instantly on our home search feed.</p>
+                    
+                    <form method="POST" action="/post-job">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-secondary">Target Job Title</label>
+                                <input type="text" name="title" class="form-control bg-light border-0 shadow-none py-2" required placeholder="e.g., AI & Machine Learning Specialist">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-secondary">Engineering Category Stream</label>
+                                <select name="category" class="form-select bg-light border-0 shadow-none py-2 text-dark small" required>
+                                    <option>Software Engineering</option>
+                                    <option>Cybersecurity</option>
+                                    <option>Data Science</option>
+                                    <option>Software Quality Assurance</option>
+                                    <option>DevOps & Cloud</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold text-secondary">Engagement Nature</label>
+                                <select name="type" class="form-select bg-light border-0 shadow-none py-2 text-dark small" required>
+                                    <option>Full-time</option>
+                                    <option>Part-time</option>
+                                    <option>Internship</option>
+                                    <option>Contractual</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold text-secondary">Offered Salary Scale</label>
+                                <input type="text" name="salary" class="form-control bg-light border-0 shadow-none py-2" required placeholder="e.g., Rs. 140,000 - 190,000">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold text-secondary">Duty Location City</label>
+                                <input type="text" name="location" class="form-control bg-light border-0 shadow-none py-2" required placeholder="e.g., Islamabad, Pakistan">
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-success px-4 py-2.5 rounded-3 fw-semibold text-white shadow-sm w-100">Broadcast Job Opening</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4 rounded-4 bg-white">
+                    <h5 class="fw-bold text-dark mb-3">Your Active Live Broadcast Logs</h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr class="small text-muted">
+                                    <th>Job Title</th>
+                                    <th>Nature</th>
+                                    <th>Salary Scales</th>
+                                    <th class="text-end">Management Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for job in posted_jobs %}
+                                <tr class="small text-dark">
+                                    <td class="fw-bold">{{ job.title }}</td>
+                                    <td><span class="badge bg-light text-success border">{{ job.type }}</span></td>
+                                    <td class="fw-medium text-secondary">{{ job.salary }}</td>
+                                    <td class="text-end">
+                                        <form method="POST" action="/delete-job/{{ job.id }}" style="display: inline;" onsubmit="return confirm('Mark this vacancy as filled and remove from home feed?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger px-2.5 py-1 rounded-3 small fw-semibold"><i class="bi bi-patch-check-fill me-1"></i> Vacancy Filled</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted small">You haven't posted any custom job entries yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            {% else %}
+                <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                    <h4 class="fw-bold text-dark mb-4">Job Application Tracking Suite</h4>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr class="small text-muted">
+                                    <th>Target Position</th>
+                                    <th>Organization</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="small">
+                                    <td class="fw-semibold text-dark">Default Permanent Registration Account Log</td>
+                                    <td class="text-secondary">IntelliHire Central Engine</td>
+                                    <td><span class="badge bg-success text-white">Profile Is Live</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

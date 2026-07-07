@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | JobFinder PK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8f9fa; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-card { background: white; border-radius: 24px; border: 1px solid #eef2f5; max-width: 450px; width: 100%; }
+        .password-toggle { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center py-5">
+    <div class="login-card p-4 p-md-5 shadow-sm">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show small rounded-3 mb-4" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="text-center mb-4">
+            <a href="/" class="text-decoration-none fs-3 fw-bold text-success mb-2 d-inline-block"><i class="bi bi-briefcase-fill me-2"></i>IntelliHire</a>
+            <h5 class="fw-bold text-dark">Welcome Back</h5>
+            <p class="text-muted small">Access your professional portal dashboard</p>
+        </div>
+
+        <form method="POST" action="/login">
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">Select Your Portal Role</label>
+                <select name="user_type" class="form-select border-light-subtle bg-light py-2 px-3 small text-dark" required>
+                    <option value="seeker" selected>Job Seeker (Graduate)</option>
+                    <option value="company">Employer (Company / Recruiter)</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted">Email Address</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-light-subtle text-muted"><i class="bi bi-envelope"></i></span>
+                    <input type="email" name="email" class="form-control border-light-subtle py-2 text-dark" placeholder="name@domain.com" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label small fw-semibold text-muted">Security Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-light-subtle text-muted"><i class="bi bi-lock"></i></span>
+                    <input type="password" id="loginPassword" name="password" class="form-control border-light-subtle py-2 text-dark" placeholder="••••••••" required>
+                    <span class="input-group-text bg-light border-light-subtle password-toggle" onclick="togglePassword('loginPassword', 'loginEye')">
+                        <i class="bi bi-eye-slash" id="loginEye"></i>
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2.5 rounded-3 fw-semibold shadow-sm mb-3">
+                Authorize & Sign In
+            </button>
+
+            <div class="text-center mt-4 pt-3 border-top">
+                <p class="text-muted small mb-1">New to our platform environment?</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="/register/seeker" class="small text-success text-decoration-none fw-medium">Join as Graduate</a>
+                    <span class="text-muted opacity-50">|</span>
+                    <a href="/register/company" class="small text-success text-decoration-none fw-medium">Join as Recruiter</a>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    function togglePassword(inputId, eyeId) {
+        const passwordInput = document.getElementById(inputId);
+        const eyeIcon = document.getElementById(eyeId);
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.remove("bi-eye-slash");
+            eyeIcon.classList.add("bi-eye");
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.remove("bi-eye");
+            eyeIcon.classList.add("bi-eye-slash");
+        }
+    }
+</script>
+</body>
+</html>

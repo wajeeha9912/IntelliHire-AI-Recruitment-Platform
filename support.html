@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+{% block title %}Contact Enterprise Support Hub | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border border-light-subtle">
+                <h3 class="fw-bold text-dark mb-1 text-center">Help & Support Desk</h3>
+                <p class="text-muted text-center small mb-4">Lodge systemic query tickets regarding account verification setups</p>
+                <form method="POST" action="/support">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Your Registered Email Address</label>
+                        <input type="email" name="support_email" class="form-control bg-light border-0 shadow-none py-2.5" required placeholder="user@domain.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Problem Category Group</label>
+                        <select class="form-select bg-light border-0 shadow-none py-2.5 small text-dark" required>
+                            <option>OTP Verification Token Delay</option>
+                            <option>Corporate NTN Registration Verification Failure</option>
+                            <option>Resume Workspace Compiling Error</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-secondary">Elaborate Detailed Description</label>
+                        <textarea class="form-control bg-light border-0 shadow-none py-2.5" rows="4" required placeholder="Provide system log context details here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-2.5 rounded-3 fw-semibold shadow-sm">Dispatch System Support Ticket</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

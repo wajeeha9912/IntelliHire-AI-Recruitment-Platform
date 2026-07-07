@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block title %}AI Interview Prep Kit | IntelliHire{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h3 class="fw-bold text-dark mb-1">AI Technical Interview Assessment Kit</h3>
+    <p class="text-muted small mb-4">Review frequently raised structural query logic challenges commonly deployed during engineering check sessions.</p>
+    <div class="row g-3">
+        {% for qa in qa_set %}
+        <div class="col-12">
+            <div class="bg-white p-4 rounded-4 border border-light-subtle shadow-sm">
+                <h5 class="fw-bold text-dark mb-2"><span class="text-success">Q:</span> {{ qa.q }}</h5>
+                <div class="bg-light p-3 rounded-3 small text-secondary mb-0 border-start border-success border-3">
+                    <strong class="text-dark d-block mb-1">Suggested Conceptual Response:</strong>
+                    {{ qa.a }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
